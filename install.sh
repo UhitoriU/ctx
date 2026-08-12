@@ -30,12 +30,12 @@ print_ctx_art() {
   dog_says=$1
   cat_says=$2
   signal=$3
-  printf '       %-9s                    %9s\n' "$dog_says" "$cat_says"
+  printf '       %-9s                %9s\n' "$dog_says" "$cat_says"
   printf '%s\n' '   / \__                            /\_/\'
   printf '%s\n' '  (    @\___                       ( o.o )'
-  printf '  /         O=[_]%s[_]=< > ^ <\n' "$signal"
-  printf '%s\n' ' /   (_____/                       /   \'
-  printf '%s\n' '/_____/   U                       (_____)'
+  printf '  /        O=[_]%s[_]=> ^ <\n' "$signal"
+  printf '%s\n' ' /   (_____/                        /   \'
+  printf '%s\n' '/_____/   U                        (_____)'
   printf '\n'
   printf '%s\n' '             ctx  context travels better together'
 }

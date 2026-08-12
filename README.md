@@ -1,12 +1,40 @@
-# ctx
+<div align="center">
 
-`ctx` hosts live Claude Code or Codex context over a private Tailscale tailnet.
-It exposes normalized, read-only interaction history rather than native
-session files or host-authored executable code.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
+  <img alt="ctx — context travels better together" src="docs/assets/hero-light.svg" width="560">
+</picture>
+
+<p>
+  <a href="https://github.com/delightroom/ctx/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/delightroom/ctx?style=flat-square&color=4c8eda"></a>
+  <a href="https://github.com/delightroom/ctx/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/delightroom/ctx/ci.yml?branch=main&style=flat-square&label=ci"></a>
+  <a href="go.mod"><img alt="Go version" src="https://img.shields.io/github/go-mod/go-version/delightroom/ctx?style=flat-square&logo=go&logoColor=white"></a>
+  <img alt="Platforms" src="https://img.shields.io/badge/macOS%20%7C%20Linux-arm64%20%7C%20amd64-555?style=flat-square">
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/delightroom/ctx?style=flat-square"></a>
+</p>
+
+<p>
+  <a href="#install">Install</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#the-dashboard">Dashboard</a> ·
+  <a href="#commands">Commands</a> ·
+  <a href="#protocol">Protocol</a> ·
+  <a href="docs/security.md">Security</a>
+</p>
+
+</div>
+
+---
+
+**`ctx` shares a live Claude Code or Codex session over your private Tailscale
+tailnet.** A teammate can read where you are and pick the work up — without
+copying private session files, and without running a script you handed them.
+What travels is a normalized, read-only history: no native session store is
+written, and nothing host-authored executes on the other side.
 
 ## Install
 
-The supported entrypoint for macOS and Linux is:
+macOS and Linux:
 
 ```bash
 curl -fsSL https://delightroom.github.io/ctx/install.sh | sh
@@ -29,9 +57,28 @@ curl -fsSL https://delightroom.github.io/ctx/install.sh | \
   sh -s -- --install-dir "$HOME/bin"
 ```
 
-## Start with `ctx`
+**Requirements** — Tailscale with MagicDNS and HTTPS enabled, on both ends.
+Claude Code or Codex is needed only for `ctx continue`.
 
-Run `ctx` without arguments in a terminal to open the context dashboard.
+## Quick start
+
+```bash
+# 1. on the machine with the session — stays in the foreground, Ctrl-C stops it
+ctx host --name payments-debug
+#    → ctx://dev-laptop/payments-debug
+
+# 2. on a teammate's machine, same tailnet
+ctx ls                                         # discover hosts and their feeds
+ctx tail ctx://dev-laptop/payments-debug       # read the shared context
+ctx continue ctx://dev-laptop/payments-debug --with claude
+```
+
+`continue` means continue the work, not import the session — it starts a fresh
+agent from a pinned, quarantined digest.
+
+## The dashboard
+
+Run `ctx` with no arguments in a terminal to open the context dashboard.
 `ctx tui` is the explicit equivalent.
 
 ```text
@@ -103,19 +150,17 @@ in both the installer and dashboard.
 
 ## Commands
 
-The stable command interface is:
-
-```text
-ctx tui
-ctx host
-ctx host ls
-ctx ls
-ctx tail
-ctx continue
-ctx doctor
-ctx update
-ctx completion
-```
+| Command | What it does |
+| --- | --- |
+| `ctx tui` | Open the context dashboard (same as bare `ctx`). |
+| `ctx host` | Share the current workspace's newest session over the tailnet. |
+| `ctx host ls` | List local Claude Code and Codex sessions available to host. |
+| `ctx ls` | Discover tailnet hosts and their feeds. |
+| `ctx tail` | Print, or follow, a shared context. |
+| `ctx continue` | Start a new agent from a pinned neutral digest. |
+| `ctx doctor` | Diagnose Tailscale, session discovery, and the install. |
+| `ctx update` | Update using the original installation method. |
+| `ctx completion` | Emit shell completion for zsh, bash, or fish. |
 
 The Unix manual page is available at [`docs/ctx.1`](docs/ctx.1) and can be
 opened from a checkout with `man ./docs/ctx.1`.
@@ -256,13 +301,13 @@ ctx completion fish
 
 ## Protocol
 
-The v1 service exposes:
+The v1 service exposes three read-only endpoints:
 
-```text
-GET /v1/feeds
-GET /v1/feeds/{feed}/manifest
-GET /v1/feeds/{feed}/digest
-```
+| Endpoint | Returns |
+| --- | --- |
+| `GET /v1/feeds` | The feeds this host is serving. |
+| `GET /v1/feeds/{feed}/manifest` | Feed metadata and the current revision. |
+| `GET /v1/feeds/{feed}/digest` | The normalized, quarantined context. |
 
 See [docs/protocol.md](docs/protocol.md) and
 [docs/security.md](docs/security.md).
@@ -330,3 +375,13 @@ hash -r
 Release tags are built for macOS and Linux on amd64 and arm64 using GoReleaser.
 See [docs/distribution.md](docs/distribution.md) for the installer and publishing
 contract.
+
+The README hero is generated from the same frames the TUI and installer play:
+
+```bash
+python3 scripts/gen-readme-hero.py
+```
+
+## License
+
+[MIT](LICENSE) © DelightRoom

@@ -33,12 +33,12 @@ var introFrameCount = len(introFrames)
 func (m *Model) renderIntro() string {
 	frame := introFrames[m.introFrame%introFrameCount]
 	drawing := strings.Join([]string{
-		fmt.Sprintf("       %-9s                    %9s", frame.dog, frame.cat),
+		fmt.Sprintf("       %-9s                %9s", frame.dog, frame.cat),
 		"   / \\__                            /\\_/\\",
 		"  (    @\\___                       ( o.o )",
-		fmt.Sprintf("  /         O=[_]%s[_]=< > ^ <", frame.signal),
-		" /   (_____/                       /   \\",
-		"/_____/   U                       (_____)",
+		fmt.Sprintf("  /        O=[_]%s[_]=> ^ <", frame.signal),
+		" /   (_____/                        /   \\",
+		"/_____/   U                        (_____)",
 	}, "\n")
 	tagline := lipgloss.JoinHorizontal(
 		lipgloss.Center,
