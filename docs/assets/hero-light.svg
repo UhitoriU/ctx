@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 437 182" width="437" height="182" role="img" aria-label="A dog and a cat talking through a tin-can string telephone. The dog says woof, a signal travels along the string, the cat answers meow, and both ends read connected.">
+  <style>
+    text {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 15px;
+      white-space: pre;
+      fill: #24292f;
+    }
+    .dim { fill: #8c959f }
+    .sig { fill: #0969da; font-weight: 700 }
+    .say { fill: #0969da }
+    .ok  { fill: #1a7f37; font-weight: 700 }
+    .wordmark { fill: #24292f; font-weight: 700; letter-spacing: 1px }
+    .tagline { fill: #8c959f }
+
+    /* One frame visible per 200ms slice. Frame 0 is the static
+       fallback wherever CSS animation does not run. */
+    .f { opacity: 0; animation: cycle 1800ms steps(1, end) infinite }
+    .f0 { opacity: 1 }
+    .f0 { animation-delay: 0ms }
+    .f1 { animation-delay: 200ms }
+    .f2 { animation-delay: 400ms }
+    .f3 { animation-delay: 600ms }
+    .f4 { animation-delay: 800ms }
+    .f5 { animation-delay: 1000ms }
+    .f6 { animation-delay: 1200ms }
+    .f7 { animation-delay: 1400ms }
+    .f8 { animation-delay: 1600ms }
+    @keyframes cycle {
+      0%, 11.1111% { opacity: 1 }
+      11.1112%, 100% { opacity: 0 }
+    }
+
+    /* Matches CTX_NO_ANIMATION=1: hold the final connected still. */
+    @media (prefers-reduced-motion: reduce) {
+      .f { animation: none; opacity: 0 }
+      .f8 { opacity: 1 }
+    }
+  </style>
+  <g class="f f0">
+    <text x="22" y="26"><tspan>       </tspan><tspan class="say">woof?    </tspan><tspan>                </tspan><tspan class="say">      ...</tspan></text>
+    <text x="22" y="46"><tspan>   / \__                            /\_/\</tspan></text>
+    <text x="22" y="66"><tspan>  (    @\___                       ( o.o )</tspan></text>
+    <text x="22" y="86"><tspan>  /        O=[_]</tspan><tspan class="sig">o</tspan><tspan class="dim">---------------</tspan><tspan>[_]=&gt; ^ &lt;</tspan></text>
+    <text x="22" y="106"><tspan> /   (_____/                        /   \</tspan></text>
+    <text x="22" y="126"><tspan>/_____/   U                        (_____)</tspan></text>
+  </g>
+  <g class="f f1">
+    <text x="22" y="26"><tspan>       </tspan><tspan class="say">woof?    </tspan><tspan>                </tspan><tspan class="say">      ...</tspan></text>
+    <text x="22" y="46"><tspan>   / \__                            /\_/\</tspan></text>
+    <text x="22" y="66"><tspan>  (    @\___                       ( o.o )</tspan></text>
+    <text x="22" y="86"><tspan>  /        O=[_]</tspan><tspan class="dim">---</tspan><tspan class="sig">o</tspan><tspan class="dim">------------</tspan><tspan>[_]=&gt; ^ &lt;</tspan></text>
+    <text x="22" y="106"><tspan> /   (_____/                        /   \</tspan></text>
+    <text x="22" y="126"><tspan>/_____/   U                        (_____)</tspan></text>
+  </g>
+  <g class="f f2">
+    <text x="22" y="26"><tspan>       </tspan><tspan class="say">woof!    </tspan><tspan>                </tspan><tspan class="say">      ...</tspan></text>
+    <text x="22" y="46"><tspan>   / \__                            /\_/\</tspan></text>
+    <text x="22" y="66"><tspan>  (    @\___                       ( o.o )</tspan></text>
+    <text x="22" y="86"><tspan>  /        O=[_]</tspan><tspan class="dim">------</tspan><tspan class="sig">o</tspan><tspan class="dim">---------</tspan><tspan>[_]=&gt; ^ &lt;</tspan></text>
+    <text x="22" y="106"><tspan> /   (_____/                        /   \</tspan></text>
+    <text x="22" y="126"><tspan>/_____/   U                        (_____)</tspan></text>
+  </g>
+  <g class="f f3">
+    <text x="22" y="26"><tspan>       </tspan><tspan class="say">woof!    </tspan><tspan>                </tspan><tspan class="say">      ...</tspan></text>
+    <text x="22" y="46"><tspan>   / \__                            /\_/\</tspan></text>
+    <text x="22" y="66"><tspan>  (    @\___                       ( o.o )</tspan></text>
+    <text x="22" y="86"><tspan>  /        O=[_]</tspan><tspan class="dim">----------</tspan><tspan class="sig">o</tspan><tspan class="dim">-----</tspan><tspan>[_]=&gt; ^ &lt;</tspan></text>
+    <text x="22" y="106"><tspan> /   (_____/                        /   \</tspan></text>
+    <text x="22" y="126"><tspan>/_____/   U                        (_____)</tspan></text>
+  </g>
+  <g class="f f4">
+    <text x="22" y="26"><tspan>       </tspan><tspan class="say">woof!    </tspan><tspan>                </tspan><tspan class="say">    meow!</tspan></text>
+    <text x="22" y="46"><tspan>   / \__                            /\_/\</tspan></text>
+    <text x="22" y="66"><tspan>  (    @\___                       ( o.o )</tspan></text>
+    <text x="22" y="86"><tspan>  /        O=[_]</tspan><tspan class="dim">---------------</tspan><tspan class="sig">o</tspan><tspan>[_]=&gt; ^ &lt;</tspan></text>
+    <text x="22" y="106"><tspan> /   (_____/                        /   \</tspan></text>
+    <text x="22" y="126"><tspan>/_____/   U                        (_____)</tspan></text>
+  </g>
+  <g class="f f5">
+    <text x="22" y="26"><tspan>       </tspan><tspan class="say">...      </tspan><tspan>                </tspan><tspan class="say">    meow!</tspan></text>
+    <text x="22" y="46"><tspan>   / \__                            /\_/\</tspan></text>
+    <text x="22" y="66"><tspan>  (    @\___                       ( o.o )</tspan></text>
+    <text x="22" y="86"><tspan>  /        O=[_]</tspan><tspan class="dim">-----------</tspan><tspan class="sig">o</tspan><tspan class="dim">----</tspan><tspan>[_]=&gt; ^ &lt;</tspan></text>
+    <text x="22" y="106"><tspan> /   (_____/                        /   \</tspan></text>
+    <text x="22" y="126"><tspan>/_____/   U                        (_____)</tspan></text>
+  </g>
+  <g class="f f6">
+    <text x="22" y="26"><tspan>       </tspan><tspan class="say">...      </tspan><tspan>                </tspan><tspan class="say">    meow!</tspan></text>
+    <text x="22" y="46"><tspan>   / \__                            /\_/\</tspan></text>
+    <text x="22" y="66"><tspan>  (    @\___                       ( o.o )</tspan></text>
+    <text x="22" y="86"><tspan>  /        O=[_]</tspan><tspan class="dim">-------</tspan><tspan class="sig">o</tspan><tspan class="dim">--------</tspan><tspan>[_]=&gt; ^ &lt;</tspan></text>
+    <text x="22" y="106"><tspan> /   (_____/                        /   \</tspan></text>
+    <text x="22" y="126"><tspan>/_____/   U                        (_____)</tspan></text>
+  </g>
+  <g class="f f7">
+    <text x="22" y="26"><tspan>       </tspan><tspan class="say">woof!    </tspan><tspan>                </tspan><tspan class="say">    meow!</tspan></text>
+    <text x="22" y="46"><tspan>   / \__                            /\_/\</tspan></text>
+    <text x="22" y="66"><tspan>  (    @\___                       ( o.o )</tspan></text>
+    <text x="22" y="86"><tspan>  /        O=[_]</tspan><tspan class="dim">---</tspan><tspan class="sig">o</tspan><tspan class="dim">------------</tspan><tspan>[_]=&gt; ^ &lt;</tspan></text>
+    <text x="22" y="106"><tspan> /   (_____/                        /   \</tspan></text>
+    <text x="22" y="126"><tspan>/_____/   U                        (_____)</tspan></text>
+  </g>
+  <g class="f f8">
+    <text x="22" y="26"><tspan>       </tspan><tspan class="ok">connected</tspan><tspan>                </tspan><tspan class="ok">connected</tspan></text>
+    <text x="22" y="46"><tspan>   / \__                            /\_/\</tspan></text>
+    <text x="22" y="66"><tspan>  (    @\___                       ( o.o )</tspan></text>
+    <text x="22" y="86"><tspan>  /        O=[_]</tspan><tspan class="dim">-------</tspan><tspan class="sig">o</tspan><tspan class="dim">--------</tspan><tspan>[_]=&gt; ^ &lt;</tspan></text>
+    <text x="22" y="106"><tspan> /   (_____/                        /   \</tspan></text>
+    <text x="22" y="126"><tspan>/_____/   U                        (_____)</tspan></text>
+  </g>
+  <text x="50" y="170"><tspan class="wordmark">ctx</tspan><tspan class="tagline">  context travels better together</tspan></text>
+</svg>
