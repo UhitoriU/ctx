@@ -64,7 +64,7 @@ func Discover(cwd string) (*File, error) {
 		return nil, err
 	}
 	if len(sessions) == 0 {
-		return nil, fmt.Errorf("no Claude or Codex session found for %s; pass --source explicitly", cwd)
+		return nil, fmt.Errorf("no workspace session found for %s; use ctx host ls --all and pass --source explicitly", cwd)
 	}
 	return &File{path: sessions[0].Path, agent: sessions[0].SourceAgent}, nil
 }
@@ -74,7 +74,7 @@ func List(cwd string) ([]Session, error) {
 	return listSessions(cwd, false)
 }
 
-// ListAll returns hostable Claude Code and Codex sessions across all workspaces,
+// ListAll returns hostable Claude Code, Codex and Antigravity sessions,
 // newest first.
 func ListAll() ([]Session, error) {
 	return listSessions("", true)
@@ -107,6 +107,15 @@ func listSessions(cwd string, all bool) ([]Session, error) {
 		providerErrors = append(providerErrors, fmt.Errorf("scan Codex sessions: %w", err))
 	} else {
 		candidates = append(candidates, codex...)
+	}
+
+	if all {
+		antigravity, err := antigravityCandidates()
+		if err != nil {
+			providerErrors = append(providerErrors, fmt.Errorf("scan Antigravity sessions: %w", err))
+		} else {
+			candidates = append(candidates, antigravity...)
+		}
 	}
 
 	if len(candidates) == 0 {
@@ -170,6 +179,12 @@ func (f *File) SnapshotContext(ctx context.Context) (protocol.Digest, error) {
 		digest, err = parseClaude(ctx, handle)
 	case "codex-cli":
 		digest, err = parseCodex(ctx, handle)
+	case "antigravity":
+		digest.Manifest.SessionID, digest.Manifest.Project = antigravityIdentity(f.path)
+		err = scanAntigravity(ctx, handle, func(event protocol.Event) bool {
+			digest.Events = append(digest.Events, event)
+			return true
+		})
 	default:
 		err = fmt.Errorf("unsupported source agent %q", f.agent)
 	}
@@ -300,6 +315,8 @@ func (f *File) scanPreviewEvents(
 	case "codex-cli":
 		_, err := scanCodex(ctx, reader, consume)
 		return err
+	case "antigravity":
+		return scanAntigravity(ctx, reader, consume)
 	default:
 		return fmt.Errorf("unsupported source agent %q", f.agent)
 	}
@@ -317,9 +334,8 @@ func Detect(path string) (string, error) {
 	scanner.Buffer(buffer, 1024*1024)
 	for scanner.Scan() {
 		var envelope struct {
-			Type      string          `json:"type"`
-			SessionID string          `json:"sessionId"`
-			Payload   json.RawMessage `json:"payload"`
+			Type      string `json:"type"`
+			SessionID string `json:"sessionId"`
 		}
 		if json.Unmarshal(scanner.Bytes(), &envelope) != nil {
 			continue
@@ -330,8 +346,15 @@ func Detect(path string) (string, error) {
 		if envelope.SessionID != "" || envelope.Type == "assistant" || envelope.Type == "user" {
 			return "claude-code", nil
 		}
+		var header antigravityHeader
+		if json.Unmarshal(scanner.Bytes(), &header) == nil && header.recognized() {
+			return "antigravity", nil
+		}
 	}
-	return "", errors.New("could not detect a Claude or Codex JSONL session")
+	if err := scanner.Err(); err != nil {
+		return "", err
+	}
+	return "", errors.New("could not detect a Claude, Codex or Antigravity JSONL session")
 }
 
 type candidate struct {
@@ -461,6 +484,10 @@ func inspectSession(candidate candidate) (Session, error) {
 		SourceAgent: candidate.agent,
 		Path:        candidate.path,
 		ModifiedAt:  candidate.modified,
+	}
+	if candidate.agent == "antigravity" {
+		session.SessionID, session.Project = antigravityIdentity(candidate.path)
+		return session, nil
 	}
 	handle, err := os.Open(candidate.path)
 	if err != nil {

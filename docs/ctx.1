@@ -1,6 +1,6 @@
 .TH CTX 1 "2026-07-25" "ctx" "User Commands"
 .SH NAME
-ctx \- share Claude Code and Codex context over a Tailscale tailnet
+ctx \- share Antigravity, Claude Code and Codex context over a Tailscale tailnet
 .SH SYNOPSIS
 .B ctx
 .br
@@ -41,7 +41,7 @@ prints command help instead. Explicit subcommands never change their output
 format based on the dashboard.
 .SH DASHBOARD
 .B ctx tui
-opens the dashboard explicitly. It discovers local Claude Code and Codex
+opens the dashboard explicitly. It discovers local Antigravity, Claude Code and Codex
 sessions alongside shared contexts reachable over the tailnet. Local and
 remote inventories load independently.
 .PP
@@ -136,12 +136,16 @@ Open the interactive context dashboard. This command requires a terminal.
 .B host
 Publish the current or explicitly selected local agent session. The process
 stays in the foreground until interrupted.
+For Antigravity, select a conversation from the all-sessions dashboard or pass
+.B \-\-source
+with its transcript.jsonl path. Only messages, tool names and statuses are
+shared from the transcript. Review the messages for sensitive content.
 .TP
 .B host ls
-List hostable Claude Code and Codex sessions. The default scope is the current
+List hostable sessions. The default scope is the current
 workspace; use
 .B \-\-all
-to scan every local workspace or
+to include Antigravity and every local workspace or
 .B \-\-json
 for machine-readable output.
 .TP

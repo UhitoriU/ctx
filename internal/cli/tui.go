@@ -40,8 +40,8 @@ Usage:
   ctx
   ctx tui
 
-The dashboard discovers local Claude Code and Codex sessions plus ctx feeds
-reachable over the tailnet. Selecting an action closes the dashboard before
+The dashboard discovers local sessions and ctx feeds on the tailnet. Press a
+to include Antigravity. Selecting an action closes the dashboard before
 running the corresponding host, tail, or continue command.
 
 Resting on a row loads a deterministic, redacted session peek without calling

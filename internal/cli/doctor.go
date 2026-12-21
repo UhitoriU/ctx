@@ -101,7 +101,7 @@ func diagnostics() []diagnostic {
 				Name:   "Session discovery",
 				Status: "warning",
 				Detail: "no current Claude or Codex session found",
-				Fix:    "Run ctx from an active agent workspace, or use ctx host --source SESSION.jsonl.",
+				Fix:    "Use ctx host ls --all for Antigravity, then ctx host --source SESSION.jsonl.",
 			})
 		} else {
 			checks = append(checks, diagnostic{

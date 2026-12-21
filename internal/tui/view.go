@@ -139,13 +139,13 @@ func (m *Model) renderLocalPanel(width, height int) string {
 	rows := panelRows(height, len(lines))
 	switch {
 	case m.localLoading:
-		lines = append(lines, m.spinner.View()+" Discovering Claude and Codex sessions...")
+		lines = append(lines, m.spinner.View()+" Discovering local sessions...")
 	case m.localError != "":
 		lines = append(lines, m.styles.err.Render(cellTruncate(m.localError, width-6)))
 	case len(items) == 0:
-		message := "No sessions found for this workspace."
+		message := "No workspace sessions. Press a for all, including Antigravity."
 		if m.allLocal {
-			message = "No Claude or Codex sessions found."
+			message = "No local sessions found."
 		} else if m.localFilter != "" {
 			message = "No local sessions match the filter."
 		}
@@ -587,6 +587,8 @@ func displayAgent(value string) string {
 		return "Claude"
 	case "codex-cli":
 		return "Codex"
+	case "antigravity":
+		return "Antigravity"
 	default:
 		return displayValue(value, "-")
 	}

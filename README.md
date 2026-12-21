@@ -26,13 +26,62 @@
 
 ---
 
-**`ctx` shares a live Claude Code or Codex session over your private Tailscale
+**`ctx` shares a live Antigravity, Claude Code or Codex session over your private Tailscale
 tailnet.** A teammate can read where you are and pick the work up — without
 copying private session files, and without running a script you handed them.
 What travels is a normalized, read-only history: no native session store is
 written, and nothing host-authored executes on the other side.
 
 ## Install
+
+This fork adds read-only Antigravity sharing. Build it on each Mac or Linux
+machine with Go 1.26 or newer. The upstream installer and `ctx update` target
+the original project and do not install this fork.
+
+```bash
+git clone https://github.com/UhitoriU/ctx.git
+cd ctx
+make build
+export PATH="$PWD/bin:$PATH"
+ctx
+```
+
+Connect both devices to the same Tailscale network with MagicDNS and
+[HTTPS enabled](https://tailscale.com/docs/how-to/set-up-https-certificates).
+Restrict access to TCP 8443 to trusted peers. Anyone who can reach this port
+can read the shared feed.
+
+### Share an Antigravity conversation
+
+1. Start `ctx`, press `a` for all sessions and filter with `/antigravity`.
+   Press Enter to apply the filter. Select a session and use `v` to review it.
+2. Press Esc and then `h` to share only that session. Leave the terminal open.
+3. On the other computer, run `ctx tail -f ctx://HOST/FEED` with the address
+   printed by the host. Stop sharing with Ctrl-C on the host.
+
+For two-way viewing, repeat with the computers reversed in separate terminals.
+Each host serves one conversation on its default port. The command-line
+equivalent for selecting a conversation is:
+
+```bash
+ctx host ls --all
+ctx host --name demo --source "/path/from/the/SOURCE/column/transcript.jsonl"
+```
+
+The reader looks for `brain/<id>/.system_generated/logs/transcript.jsonl`
+under `~/.gemini/antigravity`, `~/.gemini/antigravity-ide` and
+`~/.gemini/antigravity-cli`. The transcript does not identify a workspace
+reliably. Antigravity sessions appear only in the all-sessions view, with an
+ID-based label. A bare `ctx host` never selects them.
+
+The feed includes earlier and new user requests, assistant replies, tool names
+and completion statuses. These messages may contain sensitive data. Tool
+arguments, raw tool output, thinking fields, attachments and system prompts
+stay local for Antigravity. Review the session before sharing.
+`ctx continue` can still start a fresh Claude Code or Codex session only.
+
+<details>
+<summary>Original upstream installer (without Antigravity)</summary>
 
 macOS and Linux:
 
@@ -56,6 +105,8 @@ curl -fsSL https://delightroom.github.io/ctx/install.sh | \
 curl -fsSL https://delightroom.github.io/ctx/install.sh | \
   sh -s -- --install-dir "$HOME/bin"
 ```
+
+</details>
 
 **Requirements** — Tailscale with MagicDNS and HTTPS enabled, on both ends.
 Claude Code or Codex is needed only for `ctx continue`.
@@ -106,8 +157,8 @@ ctx dev  |  TAILNET dev-laptop  |  AGENTS Claude Code + Codex
 tab focus  ↑↓ move  v inspect  enter actions  / filter  r refresh  ? help
 ```
 
-The left panel discovers local Claude Code and Codex sessions. It starts with
-the current workspace; press `a` to include every local workspace. The right
+The left panel starts with the current Claude Code and Codex workspace.
+Press `a` to include Antigravity and all other local workspaces. The right
 panel discovers shared contexts reachable over Tailscale. Both inventories
 load independently, so local browsing remains available if the tailnet is
 offline or a peer does not respond.
@@ -154,7 +205,7 @@ in both the installer and dashboard.
 | --- | --- |
 | `ctx tui` | Open the context dashboard (same as bare `ctx`). |
 | `ctx host` | Share the current workspace's newest session over the tailnet. |
-| `ctx host ls` | List local Claude Code and Codex sessions available to host. |
+| `ctx host ls` | List local sessions. Use `--all` for Antigravity. |
 | `ctx ls` | Discover tailnet hosts and their feeds. |
 | `ctx tail` | Print, or follow, a shared context. |
 | `ctx continue` | Start a new agent from a pinned neutral digest. |
@@ -195,7 +246,7 @@ Sessions are sorted newest first. The listing includes the provider, project,
 last-modified time, session ID, and exact source path accepted by
 `ctx host --source`.
 
-Scan every workspace in both local session stores when needed:
+Scan all local session stores, including Antigravity:
 
 ```bash
 ctx host ls --all
@@ -282,7 +333,8 @@ ctx doctor
 ctx doctor --json
 ```
 
-Update using the same installation method:
+To update this fork, pull the latest changes and run `make build` again.
+For upstream installations only, use:
 
 ```bash
 ctx update

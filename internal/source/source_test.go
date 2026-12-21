@@ -273,6 +273,7 @@ func TestLimitEventsBudgetsMetadataAndUsesOneOmissionMarker(t *testing.T) {
 }
 
 func TestListFindsClaudeAndCodexSessionsForWorkspace(t *testing.T) {
+	t.Setenv("HOME", t.TempDir())
 	claudeRoot := filepath.Join(t.TempDir(), ".claude")
 	codexRoot := filepath.Join(t.TempDir(), ".codex")
 	t.Setenv("CLAUDE_CONFIG_DIR", claudeRoot)

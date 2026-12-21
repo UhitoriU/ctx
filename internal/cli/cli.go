@@ -14,7 +14,6 @@ import (
 	"os/exec"
 	"os/signal"
 	"os/user"
-	"path/filepath"
 	"sort"
 	"strings"
 	"sync"
@@ -106,8 +105,8 @@ Usage:
 Commands:
   ctx        Open the interactive context dashboard
   tui        Open the context dashboard explicitly
-  host       Publish the current Claude or Codex session
-  host ls    List local Claude and Codex sessions available to host
+  host       Publish the current or selected session
+  host ls    List local sessions (use --all for Antigravity)
   ls         List feeds from one host or discover tailnet hosts
   tail       Print a feed; -f follows new revisions
   continue   Start a new local agent from a pinned neutral digest
@@ -126,7 +125,7 @@ func host(args []string, stdout, stderr io.Writer) error {
 	flags := flag.NewFlagSet("host", flag.ContinueOnError)
 	flags.SetOutput(stderr)
 	name := flags.String("name", "", "feed name (defaults to project name)")
-	sourcePath := flags.String("source", "", "explicit Claude or Codex JSONL session")
+	sourcePath := flags.String("source", "", "explicit Claude, Codex or Antigravity JSONL session")
 	interval := flags.Duration("interval", 5*time.Second, "snapshot refresh interval")
 	noTailscale := flags.Bool("no-tailscale", false, "serve on localhost without Tailscale (development)")
 	if err := flags.Parse(args); err != nil {
@@ -275,16 +274,20 @@ func hostList(args []string, stdout, stderr io.Writer) error {
 		return json.NewEncoder(stdout).Encode(sessions)
 	}
 	if len(sessions) == 0 {
-		fmt.Fprintf(stdout, "No Claude or Codex sessions found in %s.\n", scope)
+		fmt.Fprintf(stdout, "No sessions found in %s.\n", scope)
 		return nil
 	}
 
 	table := tabwriter.NewWriter(stdout, 0, 4, 2, ' ', 0)
 	fmt.Fprintln(table, "AGENT\tPROJECT\tUPDATED\tSESSION\tSOURCE")
 	for _, session := range sessions {
+		project := session.Project
+		if project == "" {
+			project = "-"
+		}
 		fmt.Fprintf(table, "%s\t%s\t%s\t%s\t%s\n",
 			displayAgent(session.SourceAgent),
-			projectName(session.CWD),
+			project,
 			relativeTime(session.ModifiedAt),
 			shortSessionID(session.SessionID),
 			session.Path,
@@ -538,6 +541,8 @@ func displayAgent(value string) string {
 		return "Claude"
 	case "codex-cli":
 		return "Codex"
+	case "antigravity":
+		return "Antigravity"
 	default:
 		return value
 	}
@@ -549,13 +554,6 @@ func shortSessionID(value string) string {
 		return value
 	}
 	return value[:visible]
-}
-
-func projectName(cwd string) string {
-	if cwd == "" {
-		return "-"
-	}
-	return filepath.Base(filepath.Clean(cwd))
 }
 
 func relativeTime(value time.Time) string {
